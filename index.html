@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mireng PT USID - Visi Ekosistem Android 5 Tahun Ke Depan</title>
+    <style>
+        /* Konfigurasi Design System PT USID */
+        :root {
+            --primary-dark: #0A3A2F;     
+            --secondary-light: #F8F9FA;  
+            --accent-mint: #00E676;      
+            --pure-white: #FFFFFF;
+            --text-dark: #323232;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111111; 
+            padding: 0;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Standar Ukuran Slide Landscape */
+        .slide {
+            width: 297mm;
+            height: 210mm;
+            background-color: var(--pure-white);
+            position: relative;
+            overflow: hidden;
+            padding: 50px 60px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            display: none; 
+        }
+
+        /* Pemicu Tampilan Slide */
+        .slide.active {
+            display: block; 
+            animation: fadeInCanvas 0.4s ease-out forwards;
+        }
+
+        /* Definisi Animasi Keyframes */
+        @keyframes fadeInCanvas {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUpElement {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleInVisual {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Penerapan Animasi Mikro Elemen Internal saat Slide Aktif */
+        .slide.active h1, 
+        .slide.active h2 {
+            animation: fadeInUpElement 0.6s cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        .slide.active .subtitle {
+            animation: fadeInUpElement 0.6s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.15s;
+        }
+
+        .slide.active .content-box li {
+            animation: fadeInUpElement 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+
+        /* Efek Berurutan (Staggered Delay) untuk Daftar Poin */
+        .slide.active .content-box li:nth-child(1) { animation-delay: 0.1s; }
+        .slide.active .content-box li:nth-child(2) { animation-delay: 0.2s; }
+        .slide.active .content-box li:nth-child(3) { animation-delay: 0.3s; }
+        .slide.active .content-box li:nth-child(4) { animation-delay: 0.4s; }
+        .slide.active .content-box li:nth-child(5) { animation-delay: 0.5s; }
+
+        .slide.active .image-side {
+            animation: scaleInVisual 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.25s;
+        }
+
+        /* Efek Berurutan untuk Kartu Kantong Digital */
+        .slide.active .pocket-card {
+            animation: fadeInUpElement 0.6s cubic-bezier(0.25, 1, 0.5, 1) both;
+        }
+        .slide.active .pocket-card:nth-child(1) { animation-delay: 0.15s; }
+        .slide.active .pocket-card:nth-child(2) { animation-delay: 0.25s; }
+        .slide.active .pocket-card:nth-child(3) { animation-delay: 0.35s; }
+
+        /* Efek untuk Blok Metrik */
+        .slide.active .metric-card {
+            animation: scaleInVisual 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.2s;
+        }
+        .slide.active .metric-img-area {
+            animation: scaleInVisual 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+            animation-delay: 0.35s;
+        }
+
+        /* Variasi Tema Gelap (Cover & Penutup) */
+        .slide.dark-theme {
+            background-color: var(--primary-dark);
+            color: var(--pure-white);
+        }
+
+        .slide.dark-theme h1 {
+            color: var(--pure-white);
+            font-size: 36pt;
+            margin-top: 120px;
+            line-height: 1.3;
+        }
+
+        .slide.dark-theme .subtitle {
+            color: var(--accent-mint);
+            font-size: 18pt;
+            margin-top: 30px;
+        }
+
+        /* Variasi Tema Terang (Isi Materi) */
+        .slide.light-theme {
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+        }
+
+        .slide.light-theme.alt-bg {
+            background-color: var(--secondary-light);
+        }
+
+        .slide h2 {
+            color: var(--primary-dark);
+            font-size: 24pt;
+            margin-bottom: 30px;
+            border-left: 8px solid var(--accent-mint);
+            padding-left: 20px;
+            height: 40px;
+            line-height: 40px;
+        }
+
+        /* Struktur Komponen Split Screen */
+        .slide-body {
+            display: flex;
+            gap: 40px;
+            height: calc(100% - 100px);
+            align-items: center;
+        }
+
+        .text-side {
+            flex: 1.2;
+        }
+
+        .image-side {
+            flex: 0.8;
+            height: 85%;
+            background-color: #eef2f1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(10, 58, 47, 0.1);
+            position: relative;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content-box {
+            font-size: 14pt;
+            line-height: 1.6;
+        }
+
+        .content-box ul {
+            list-style-type: none;
+        }
+
+        .content-box li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .content-box li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: var(--primary-dark);
+            font-weight: bold;
+            font-size: 15pt;
+        }
+
+        /* Struktur Slide Kartu */
+        .pocket-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .pocket-card {
+            flex: 1;
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .pocket-icon-area {
+            height: 100px;
+            background: #eef2f1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pocket-card h3 {
+            color: var(--primary-dark);
+            font-size: 15pt;
+        }
+
+        .pocket-card p {
+            font-size: 11pt;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Komponen Metrik Finansial */
+        .metric-box-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 85%;
+        }
+
+        .metric-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .metric-large {
+            font-size: 65pt;
+            font-weight: bold;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .metric-img-area {
+            flex: 1.2;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eef2f1;
+        }
+
+        /* Footer & Navigasi */
+        .slide-footer {
+            position: absolute;
+            bottom: 25px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11pt;
+            color: #777777;
+            border-top: 1px solid #eeeeee;
+            padding-top: 15px;
+        }
+
+        .slide.dark-theme .slide-footer {
+            color: #aaaaaa;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .navigation-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background-color: var(--primary-dark);
+            color: var(--pure-white);
+            border: 2px solid var(--accent-mint);
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12pt;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-mint);
+            color: var(--primary-dark);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Nonaktifkan total seluruh animasi saat perintah print PDF dijalankan */
+        @media print {
+            body { background: none; padding: 0; display: block; height: auto; overflow: visible; }
+            .slide { display: block !important; margin: 0; box-shadow: none; page-break-after: always; opacity: 1 !important; transform: none !important; animation: none !important; }
+            .slide * { animation: none !important; transform: none !important; opacity: 1 !important; }
+            .navigation-controls { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="slide dark-theme active">
+        <h1>Akselerasi, Ekspansi, & DIversifikasi Ekosistem Android PT USID:<br>Visi Platform Mobile Android 5 Tahun Ke Depan</h1>
+        <div class="subtitle">Meningkatkan Keamanan Aplikasi, Diversifikasi, dan Membuka Peluang Bisnis Baru lewat Android Wear & Android TV</div>
+        <div class="slide-footer">
+            <span>PT. UGT System Integrator Development</span>
+            <span>Slide 1</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: QRIS & TARIK TUNAI -->
+    <div class="slide light-theme">
+        <h2>Layanan Keuangan Modern: Bayar Pakai QRIS & Tarik Tunai On-Demand</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li><strong>Belanja Pakai QRIS:</strong> Nasabah bisa langsung membayar belanjaan di toko mana pun menggunakan scan QRIS resmi langsung dari dalam aplikasi Mobile BMT atau Toko yg terintegrasi dengan BMT.</li>
+                    <li><strong>Tarik Tunai Lapangan:</strong> Layanan tarik tunai nasabah lewat petugas lapangan (AO)</li>
+                    <li><strong>Syarat & Ketentuan Berlaku:</strong> Terikat pada regulasi batas penarikan dan jarak yg ditentukan.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="images/slide2_qris_lapangan.png" alt="Ilustrasi QRIS dan Layanan Mobile AO" class="slide-img">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Akselerasi - Mobile BMT</span>
+            <span>Slide 2</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: KANTONG DIGITAL -->
+    <div class="slide light-theme alt-bg">
+        <h2>Fitur Kantong Digital</h2>
+        <div class="content-box">
+            <p style="font-size: 15pt; margin-bottom: 15px;"><strong>:</strong> Anggota bisa memecah dana simpanan mereka ke dalam banyak pos keuangan mandiri di dalam satu akun aplikasi.</p>
+            <div class="pocket-container">
+                <div class="pocket-card">
+                    <div class="pocket-icon-area">
+                        <img src="images/pocket_kategori.png" alt="Kustomisasi Nama Kantong" class="slide-img">
+                    </div>
+                    <h3>Pilih & Nama Kategori Bebas</h3>
+                    <p>Nasabah bebas mengetik nama kantong tabungan mereka sendiri (Contoh: Kantong Qurban, Uang Sekolah, Modal Ritel).</p>
+                </div>
+                <div class="pocket-card">
+                    <div class="pocket-icon-area">
+                        <img src="images/pocket_target.png" alt="Set Target Dana" class="slide-img">
+                    </div>
+                    <h3>Tetapkan Target Mandiri</h3>
+                    <p>Bebas menentukan batasan nominal target uang yang ingin dikumpulkan serta tenggat waktu pencapaian secara fleksibel.</p>
+                </div>
+                <div class="pocket-card">
+                    <div class="pocket-icon-area">
+                        <img src="images/pocket_alokasi.png" alt="Alokasi Dana Instan" class="slide-img">
+                    </div>
+                    <h3>Alokasi Saldo Instan</h3>
+                    <p>Proses pemindahan dana antar-kantong berjalan seketika secara internal tanpa hambatan latensi jaringan internet.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Fitur Manajemen Arus Kas Anggota</span>
+            <span>Slide 3</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: EVOLUSI SOPOS -->
+    <div class="slide light-theme">
+        <h2>Add-On SOPOS: Penambahan Aplikasi Belanja Dari Rumah</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li><strong>Layanan Belanja dari Rumah (Home Delivery):</strong> Fungsionalitas kasir ritel SOPOS dikembangkan agar pembeli dapat melihat etalase barang dan memesan langsung via aplikasi.</li>
+                    
+                    <li><strong>Pilihan Logistik Terintegrasi:</strong> Mendukung mekanisme pengantaran langsung oleh kurir internal toko maupun sistem ambil mandiri (pick-up) oleh pembeli.</li>
+                   
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="images/slide4_sopos_online.png" alt="Add-On SOPOS Omnichannel" class="slide-img">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Omnichannel & Ritel Rantai Pasok Digital</span>
+            <span>Slide 4</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: PASSKEYS -->
+    <div class="slide light-theme alt-bg">
+        <h2>Keamanan Masa Depan: Implementasi Passkey sebagai Otentikasi Tambahan</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li>Penambahan teknologi Passkey (seperti sidik jari atau biometrik bawaan perangkat) sebagai lapisan keamanan tambahan untuk tindakan-tindakan krusial di dalam aplikasi</li>
+                    <li>Fitur ini diaktifkan sebagai validasi ekstra saat nasabah melakukan transaksi nominal besar atau perubahan data sensitif pada akun.</li>
+                    <li><strong>Syarat & Ketentuan Berlaku:</strong> Penerapan dan batasan operasional Passkey disesuaikan dengan regulasi limit serta kebijakan manajemen risiko internal.</li>
+                </ul>
+            </div>
+            <div class="image-side" style="background: none; border: none;">
+                <div class="metric-box-wrapper">
+                   <!--  <div class="metric-card">
+                        <div class="metric-large">0%</div>
+                        <div style="font-size: 11pt; color: #555; font-weight: bold; margin-top: 5px;">BIAYA OPERASIONAL (OPEX) SMS OTP</div>
+                    </div> -->
+                    <div class="metric-img-area">
+                        <img src="images/slide5_passkey_security.png" alt="Sistem Otentikasi Biometrik Keystore" class="slide-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Kriptografi Keamanan Perangkat Native Android</span>
+            <span>Slide 5</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: IN-APP CHAT HUB -->
+    <div class="slide light-theme">
+        <h2>Fitur Chat Internal: Alternatif WhatsApp & Telegram untuk Layanan CS</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li><strong>Komunikasi Satu Pintu Terpusat:</strong> Nasabah tidak perlu keluar dari aplikasi untuk melakukan pengaduan, seluruh obrolan tersentralisasi aman di server internal.</li>
+                    <li><strong>Pelaporan Masalah Otomatis:</strong> Pengajuan komplain kendala finansial langsung terikat secara permanen dengan parameter nomor ID Transaksi mutasi rekening nasabah.</li>
+                    <li><strong>Otentikasi Data CS Instan:</strong> Petugas pusat bantuan menerima profil data nasabah beserta detail kendala secara otomatis tanpa proses input manual.</li>
+                    <li><strong>Kedaulatan Riwayat Informasi:</strong> Melindungi kerahasiaan riwayat interaksi data keuangan nasabah dari risiko pelacakan aplikasi pihak ketiga.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="images/slide6_inapp_chat.png" alt="Layanan Konsumen In-App Chat" class="slide-img">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Kedaulatan Jalur Komunikasi Finansial</span>
+            <span>Slide 6</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: WEAR OS SOS -->
+    <div class="slide light-theme alt-bg">
+        <h2>Aplikasi SOS Lapangan: Keselamatan Petugas AO</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li><strong>Konektivitas Jam Tangan Pintar (Wear OS):</strong> Sinyal kedaruratan dapat dipicu langsung secara senyap melalui tombol fisik smartwatch jika perangkat HP petugas dirampas atau keselamatan terancam.</li>
+                    
+                    <li><strong>Protokol Cadangan Pengiriman Lokasi:</strong> Modul otomatis mengirimkan koordinat titik koordinat via jalur SMS terenkripsi apabila koneksi internet terputus di area blank spot.</li>
+                    <li><strong>Antarmuka Layar Samaran (Stealth UI):</strong> Memunculkan tampilan simulasi eror sistem palsu pada ponsel untuk mengelabui dan meredam kecurigaan pelaku kejahatan.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="images/slide7_wearos_sos.png" alt="Wearable Smartwatch SOS Integration" class="slide-img">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Mitigasi Risiko Keamanan Operasional Lapangan</span>
+            <span>Slide 7</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: ANDROID TV SaaS ANTREAN -->
+    <div class="slide light-theme">
+        <h2>Aplikasi Antrean Android TV: Hemat Biaya & Jadi Produk Komersial Baru</h2>
+        <div class="slide-body">
+            <div class="text-side content-box">
+                <ul>
+                    <li><strong>Substitusi Hardware:</strong> Mengalihkan penggunaan infrastruktur komputer PC unit yang mahal dan boros daya di setiap kantor cabang ke perangkat Android TV Box yang jauh lebih ekonomis dan efisien..</li>
+                    <li><strong>Lini Komersial Eksternal Baru (SaaS B2B):</strong> Mengembangkan potensi komersialisasi eksternal untuk menjual solusi berbasis Android TV ini ke sektor bisnis atau instansi di luar perusahaan..</li>
+                    <li><strong></strong> Salah satu bentuk nyata implementasi dari konversi dan peluang bisnis ini adalah pembuatan Aplikasi Sistem Antrean modern berbasis Android TV.</li>
+                </ul>
+            </div>
+            <div class="image-side">
+                <img src="images/slide8_android_tv.png" alt="Display Android TV System" class="slide-img">
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>Ekspansi Pasar Baru dan Efisiensi Alat Kantor</span>
+            <span>Slide 8</span>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: KESIMPULAN & PENUTUP -->
+    <div class="slide dark-theme">
+        <div class="content-box" style="margin-top: 80px; text-align: center; padding: 0 40px;">
+            <p style="font-size: 24pt; font-style: italic; line-height: 1.6;">
+                "Seluruh lompatan besar yang kita diskusikan hari ini -hanya dapat dieksekusi oleh tim yang memiliki bahan bakar motivasi yang tinggi.
+Oleh karena itu, mari kita jadikan momentum MIRENG ini sebagai titik awal bagi PT USID untuk memperkuat budaya APIKE. Sebuah ekosistem kerja yang menghargai ide, 
+mengapresiasi kontribusi nyata, dan memberikan ruang bertumbuh bagi siapapun tanpa memandang apapun. Dengan menyatukan inovasi teknologi dan budaya APIKE, 
+saya yakin PT USID akan memimpin pasar solusi digital syariah dalam 5 tahun ke depan"
+            </p>
+            <h3 style="color: var(--accent-mint); font-size: 20pt; margin-top: 50px; font-weight: bold;">
+                Bersama Membangun Solusi Digital Syariah Terlengkap 2031
+            </h3>
+        </div>
+        <div class="slide-footer">
+            <span>PT. UGT System Integrator Development - Visi Ekosistem Android</span>
+            <span>Slide 9</span>
+        </div>
+    </div>
+
+    <!-- Tombol Navigasi Visual di Layar -->
+    <div class="navigation-controls">
+        <button class="nav-btn" onclick="moveSlide(-1)">◀ SBLM</button>
+        <button class="nav-btn" onclick="moveSlide(1)">LANJUT ▶</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const allSlides = document.querySelectorAll('.slide');
+
+        function updateSlidePosition(targetIndex) {
+            if (targetIndex >= allSlides.length) {
+                currentSlideIndex = 0;
+            } else if (targetIndex < 0) {
+                currentSlideIndex = allSlides.length - 1;
+            } else {
+                currentSlideIndex = targetIndex;
+            }
+
+            allSlides.forEach((slide, index) => {
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        function moveSlide(step) {
+            updateSlidePosition(currentSlideIndex + step);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault(); 
+                updateSlidePosition(currentSlideIndex + 1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                updateSlidePosition(currentSlideIndex - 1);
+            }
+        });
+    </script>
+</body>
+</html>
